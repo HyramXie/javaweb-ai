@@ -1,0 +1,70 @@
+<!--定义Mapper映射文件的约束和基本结构-->
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xiedi.mapper.EmpMapper">
+    <update id="updateById">
+        update emp set username = #{username}, name = #{name}, gender = #{gender}, phone = #{phone}, job = #{job}, salary = #{salary}, image = #{image}, entry_date = #{entryDate}, dept_id = #{deptId}, update_time = #{updateTime} where id = #{id}
+    </update>
+    <delete id="delete">
+        delete from emp where id in
+                              <foreach collection="ids" item="id" separator="," open="(" close=")">#{id}</foreach>
+    </delete>
+    <select id="list" resultType="com.xiedi.pojo.Emp">
+        select e.*, d.name deptName from emp as e left join dept as d on e.dept_id = d.id
+        <where>
+            <if test="name != null and name != ''">
+                e.name like concat('%',#{name},'%')
+            </if>
+            <if test="gender != null">
+                and e.gender = #{gender}
+            </if>
+            <if test="begin != null and end != null">
+                and e.entry_date between #{begin} and #{end}
+            </if>
+        </where>
+    </select>
+    <select id="getById" resultMap="empResultMap">
+        select e.*, ee.id ee_id, ee.emp_id ee_empid, ee.begin ee_begin, ee.end ee_end, ee.company ee_company, ee.job ee_job
+        from emp as e left join emp_expr as ee on e.id = ee.emp_id
+        where e.id = #{id}
+    </select>
+    <select id="countJob" resultType="java.util.Map">
+        select
+            (case when job=1 then '教研主管'
+                when job=2 then '学工主管'
+                when job=3 then '咨询师'
+                when job=4 then '班主任'
+                when job=5 then '讲师'
+                else '其他' end
+                ) pos,
+            count(*) num
+        from emp group by job
+    </select>
+    <select id="countSex" resultType="java.util.Map">
+        select if(gender=1, '男', '女') name, count(*) value
+        from emp
+        group by gender
+    </select>
+    <resultMap id="empResultMap" type="com.xiedi.pojo.Emp">
+        <id property="id" column="id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="name" column="name"/>
+        <result property="gender" column="gender"/>
+        <result property="image" column="image"/>
+        <result property="entryDate" column="entry_date"/>
+        <result property="deptId" column="dept_id"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <collection property="exprList" ofType="com.xiedi.pojo.EmpExpr">
+            <id property="id" column="ee_id"/>
+            <result property="empId" column="ee_empid"/>
+            <result property="begin" column="ee_begin"/>
+            <result property="end" column="ee_end"/>
+            <result property="company" column="ee_company"/>
+            <result property="job" column="ee_job"/>
+        </collection>
+
+    </resultMap>
+</mapper>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="mock:///StudentMapper.xml" value="9b31fd9d-48e1-4cfe-a00a-c13d26c08cc2" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/9b31fd9d-48e1-4cfe-a00a-c13d26c08cc2/console.sql" value="9b31fd9d-48e1-4cfe-a00a-c13d26c08cc2" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/9b31fd9d-48e1-4cfe-a00a-c13d26c08cc2/console_1.sql" value="9b31fd9d-48e1-4cfe-a00a-c13d26c08cc2" />
+  </component>
+</project>
